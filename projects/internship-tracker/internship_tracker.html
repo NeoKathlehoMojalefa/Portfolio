@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Internship Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0c0c0f;
+    --surface: #13131a;
+    --surface2: #1a1a24;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text: #f0eff5;
+    --muted: #6b6a7a;
+    --accent: #c8f542;
+    --accent2: #7c5cfc;
+    --danger: #ff5f5f;
+    --warn: #f5a442;
+    --success: #42f5a4;
+    --info: #42b4f5;
+    --pill-applied: #42b4f5;
+    --pill-interview: #c842f5;
+    --pill-offer: #42f5a4;
+    --pill-rejected: #ff5f5f;
+    --pill-withdrawn: #6b6a7a;
+  }
+
+  body {
+    font-family: 'Syne', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(200,245,66,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,245,66,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Layout */
+  .app { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 0 24px 60px; }
+
+  /* Header */
+  header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 40px 0 32px;
+    border-bottom: 1px solid var(--border);
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .logo-block { display: flex; flex-direction: column; gap: 4px; }
+  .logo-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+  h1 {
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  h1 span { color: var(--accent); }
+
+  /* Stats bar */
+  .stats-bar {
+    display: flex;
+    gap: 2px;
+    margin: 28px 0 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .stat { display: flex; flex-direction: column; gap: 4px; }
+  .stat-label { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+  .stat-value { font-size: 28px; font-weight: 800; line-height: 1; }
+  .stat-value.accent { color: var(--accent); }
+  .stat-sep { width: 1px; background: var(--border); align-self: stretch; margin: 0 4px; }
+
+  /* Toolbar */
+  .toolbar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .search-wrap { flex: 1; min-width: 200px; position: relative; }
+  .search-wrap input {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    padding: 10px 14px 10px 38px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-wrap input:focus { border-color: var(--border2); }
+  .search-wrap input::placeholder { color: var(--muted); }
+  .search-icon {
+    position: absolute;
+    left: 12px; top: 50%; transform: translateY(-50%);
+    color: var(--muted);
+    pointer-events: none;
+    font-size: 15px;
+  }
+  .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .filter-pill {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    padding: 7px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--border2);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .filter-pill:hover, .filter-pill.active {
+    background: var(--accent);
+    color: #000;
+    border-color: var(--accent);
+    font-weight: 500;
+  }
+  .btn-add {
+    display: flex; align-items: center; gap: 7px;
+    background: var(--accent);
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .btn-add:hover { background: #d9ff5a; transform: translateY(-1px); }
+  .btn-add:active { transform: translateY(0); }
+
+  /* Table */
+  .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; }
+  thead tr { border-bottom: 1px solid var(--border); background: var(--surface); }
+  th {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 14px 16px;
+    text-align: left;
+    white-space: nowrap;
+  }
+  tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.1s;
+    animation: fadeIn 0.3s ease both;
+  }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: var(--surface2); }
+  td {
+    padding: 14px 16px;
+    font-size: 14px;
+    vertical-align: middle;
+  }
+  td.company { font-weight: 700; font-size: 15px; }
+  td.role { color: rgba(240,239,245,0.75); font-size: 13px; }
+  td.mono {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .deadline-cell { display: flex; flex-direction: column; gap: 2px; }
+  .deadline-date { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--muted); }
+  .deadline-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 6px;
+    border-radius: 4px;
+    display: inline-block;
+    width: fit-content;
+  }
+  .deadline-badge.urgent { background: rgba(255,95,95,0.15); color: var(--danger); }
+  .deadline-badge.warn   { background: rgba(245,164,66,0.15); color: var(--warn); }
+  .deadline-badge.ok     { background: rgba(66,245,164,0.08); color: var(--success); }
+  .deadline-badge.past   { background: rgba(107,106,122,0.15); color: var(--muted); }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border: 1px solid transparent;
+  }
+  .status-pill.applied   { color: var(--pill-applied);   border-color: rgba(66,180,245,0.25);  background: rgba(66,180,245,0.1); }
+  .status-pill.interview { color: var(--pill-interview); border-color: rgba(200,66,245,0.25); background: rgba(200,66,245,0.1); }
+  .status-pill.offer     { color: var(--pill-offer);     border-color: rgba(66,245,164,0.25); background: rgba(66,245,164,0.1); }
+  .status-pill.rejected  { color: var(--pill-rejected);  border-color: rgba(255,95,95,0.25);  background: rgba(255,95,95,0.1); }
+  .status-pill.withdrawn { color: var(--pill-withdrawn); border-color: rgba(107,106,122,0.25);background: rgba(107,106,122,0.1); }
+
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+  .row-actions { display: flex; gap: 6px; opacity: 0; transition: opacity 0.15s; }
+  tbody tr:hover .row-actions { opacity: 1; }
+  .icon-btn {
+    width: 28px; height: 28px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 6px;
+    border: 1px solid var(--border2);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.15s;
+  }
+  .icon-btn:hover { color: var(--text); border-color: var(--border2); background: var(--surface2); }
+  .icon-btn.del:hover { color: var(--danger); border-color: rgba(255,95,95,0.3); }
+
+  .notes-text { font-size: 12px; color: var(--muted); font-style: italic; max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* Empty state */
+  .empty-state {
+    text-align: center;
+    padding: 80px 20px;
+    color: var(--muted);
+  }
+  .empty-icon { font-size: 48px; margin-bottom: 16px; opacity: 0.4; }
+  .empty-state p { font-size: 15px; }
+  .empty-state strong { color: var(--accent); }
+
+  /* Modal */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(4px);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 480px;
+    padding: 32px;
+    animation: modalIn 0.2s ease;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  .modal-title {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .modal-title span { color: var(--accent); }
+  .form-grid { display: flex; flex-direction: column; gap: 16px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .field { display: flex; flex-direction: column; gap: 7px; }
+  .field label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .field input, .field select, .field textarea {
+    background: var(--bg);
+    border: 1px solid var(--border2);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    padding: 10px 12px;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
+  .field input.error, .field select.error { border-color: var(--danger); }
+  .field textarea { resize: vertical; min-height: 72px; }
+  .field select option { background: var(--surface); }
+  .error-msg { font-size: 11px; color: var(--danger); font-family: 'DM Mono', monospace; }
+  .modal-actions { display: flex; gap: 10px; margin-top: 24px; justify-content: flex-end; }
+  .btn-cancel {
+    padding: 10px 20px;
+    border: 1px solid var(--border2);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-cancel:hover { color: var(--text); border-color: var(--border2); background: var(--surface2); }
+  .btn-save {
+    padding: 10px 24px;
+    background: var(--accent);
+    border: none;
+    border-radius: 8px;
+    color: #000;
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-save:hover { background: #d9ff5a; }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    border-radius: 10px;
+    padding: 12px 18px;
+    font-size: 13px;
+    display: flex; align-items: center; gap: 8px;
+    z-index: 200;
+    animation: toastIn 0.25s ease;
+    max-width: 320px;
+  }
+  .toast.success { border-left: 3px solid var(--success); }
+  .toast.error   { border-left: 3px solid var(--danger); }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @keyframes modalIn { from { opacity: 0; transform: scale(0.95) translateY(10px); } to { opacity: 1; transform: none; } }
+  @keyframes toastIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+  /* Deadline pulse for urgent */
+  .urgent-row td { background: rgba(255,95,95,0.03); }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <header>
+    <div class="logo-block">
+      <span class="logo-eyebrow">// track your career</span>
+      <h1>Internship<span>.</span>Tracker</h1>
+    </div>
+    <button class="btn-add" onclick="openModal()">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      Add Application
+    </button>
+  </header>
+
+  <div class="stats-bar" id="stats-bar">
+    <!-- filled by JS -->
+  </div>
+
+  <div class="toolbar">
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input type="text" id="search-input" placeholder="Search company or role…" oninput="render()">
+    </div>
+    <div class="filter-pills" id="filter-pills">
+      <button class="filter-pill active" data-status="all" onclick="setFilter(this)">All</button>
+      <button class="filter-pill" data-status="Applied" onclick="setFilter(this)">Applied</button>
+      <button class="filter-pill" data-status="Interview" onclick="setFilter(this)">Interview</button>
+      <button class="filter-pill" data-status="Offer" onclick="setFilter(this)">Offer</button>
+      <button class="filter-pill" data-status="Rejected" onclick="setFilter(this)">Rejected</button>
+      <button class="filter-pill" data-status="Withdrawn" onclick="setFilter(this)">Withdrawn</button>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Company</th>
+          <th>Role</th>
+          <th>Applied</th>
+          <th>Deadline</th>
+          <th>Status</th>
+          <th>Notes</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="table-body"></tbody>
+    </table>
+    <div id="empty-state" class="empty-state" style="display:none">
+      <div class="empty-icon">📋</div>
+      <p>No applications yet. <strong>Add your first one!</strong></p>
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modal-overlay" onclick="handleOverlayClick(event)">
+  <div class="modal">
+    <div class="modal-title"><span id="modal-title-text">New Application</span></div>
+    <div class="form-grid">
+      <div class="field">
+        <label>Company *</label>
+        <input type="text" id="f-company" placeholder="Google, Meta, Shopify…">
+        <span class="error-msg" id="err-company"></span>
+      </div>
+      <div class="field">
+        <label>Role *</label>
+        <input type="text" id="f-role" placeholder="Software Eng Intern…">
+        <span class="error-msg" id="err-role"></span>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>Date Applied *</label>
+          <input type="date" id="f-date">
+          <span class="error-msg" id="err-date"></span>
+        </div>
+        <div class="field">
+          <label>Deadline *</label>
+          <input type="date" id="f-deadline">
+          <span class="error-msg" id="err-deadline"></span>
+        </div>
+      </div>
+      <div class="field">
+        <label>Status</label>
+        <select id="f-status">
+          <option value="Applied">Applied</option>
+          <option value="Interview">Interview</option>
+          <option value="Offer">Offer</option>
+          <option value="Rejected">Rejected</option>
+          <option value="Withdrawn">Withdrawn</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Notes</label>
+        <textarea id="f-notes" placeholder="Any notes about the application…"></textarea>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-save" onclick="saveEntry()">Save</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = 'internship_tracker_v2';
+let data = [];
+let editingId = null;
+let activeFilter = 'all';
+
+function load() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    data = raw ? JSON.parse(raw) : sampleData();
+  } catch { data = sampleData(); }
+}
+
+function save() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function sampleData() {
+  const today = new Date();
+  const d = (offset) => {
+    const dt = new Date(today);
+    dt.setDate(dt.getDate() + offset);
+    return dt.toISOString().split('T')[0];
+  };
+  return [
+    { id: uid(), company: 'Stripe', role: 'Backend Eng Intern', dateApplied: d(-20), deadline: d(3), status: 'Interview', notes: 'Technical screen scheduled' },
+    { id: uid(), company: 'Figma', role: 'Product Design Intern', dateApplied: d(-15), deadline: d(12), status: 'Applied', notes: '' },
+    { id: uid(), company: 'Notion', role: 'Software Eng Intern', dateApplied: d(-30), deadline: d(-5), status: 'Rejected', notes: 'No feedback provided' },
+    { id: uid(), company: 'Vercel', role: 'Frontend Intern', dateApplied: d(-10), deadline: d(25), status: 'Applied', notes: 'Referral from alumni' },
+    { id: uid(), company: 'Linear', role: 'Full Stack Intern', dateApplied: d(-5), deadline: d(40), status: 'Applied', notes: '' },
+  ];
+}
+
+function uid() { return Math.random().toString(36).slice(2, 10); }
+
+function daysUntil(dateStr) {
+  const dl = new Date(dateStr + 'T00:00:00');
+  const now = new Date(); now.setHours(0,0,0,0);
+  return Math.round((dl - now) / 86400000);
+}
+
+function deadlineInfo(dateStr) {
+  const days = daysUntil(dateStr);
+  if (days < 0)  return { label: `${Math.abs(days)}d ago`, cls: 'past' };
+  if (days === 0) return { label: 'Today!', cls: 'urgent' };
+  if (days <= 3)  return { label: `${days}d left`, cls: 'urgent' };
+  if (days <= 7)  return { label: `${days}d left`, cls: 'warn' };
+  return { label: `${days}d left`, cls: 'ok' };
+}
+
+function formatDate(str) {
+  if (!str) return '—';
+  const [y, m, d] = str.split('-');
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return `${months[parseInt(m)-1]} ${parseInt(d)}, ${y}`;
+}
+
+function statusDot(s) {
+  const dots = { Applied: '●', Interview: '●', Offer: '●', Rejected: '●', Withdrawn: '●' };
+  return dots[s] || '●';
+}
+
+function render() {
+  const query = document.getElementById('search-input').value.toLowerCase().trim();
+  const filtered = data.filter(e => {
+    const matchFilter = activeFilter === 'all' || e.status === activeFilter;
+    const matchSearch = !query || e.company.toLowerCase().includes(query) || e.role.toLowerCase().includes(query);
+    return matchFilter && matchSearch;
+  });
+
+  const tbody = document.getElementById('table-body');
+  const empty = document.getElementById('empty-state');
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = '';
+    empty.style.display = 'block';
+  } else {
+    empty.style.display = 'none';
+    const sorted = [...filtered].sort((a, b) => daysUntil(a.deadline) - daysUntil(b.deadline));
+    tbody.innerHTML = sorted.map(e => {
+      const dl = deadlineInfo(e.deadline);
+      const statusCls = e.status.toLowerCase();
+      const isUrgent = dl.cls === 'urgent' && daysUntil(e.deadline) >= 0;
+      return `
+        <tr class="${isUrgent ? 'urgent-row' : ''}">
+          <td class="company">${esc(e.company)}</td>
+          <td class="role">${esc(e.role)}</td>
+          <td class="mono">${formatDate(e.dateApplied)}</td>
+          <td>
+            <div class="deadline-cell">
+              <span class="deadline-date">${formatDate(e.deadline)}</span>
+              <span class="deadline-badge ${dl.cls}">${dl.label}</span>
+            </div>
+          </td>
+          <td>
+            <span class="status-pill ${statusCls}">
+              <span class="dot"></span>${e.status}
+            </span>
+          </td>
+          <td><span class="notes-text" title="${esc(e.notes)}">${esc(e.notes) || '<span style="color:var(--border2)">—</span>'}</span></td>
+          <td>
+            <div class="row-actions">
+              <button class="icon-btn" title="Edit" onclick="openModal('${e.id}')">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M8.5 1.5l2 2-7 7H1.5v-2l7-7z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+              </button>
+              <button class="icon-btn del" title="Delete" onclick="deleteEntry('${e.id}')">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 3h8M5 3V2h2v1M4 3v6.5h4V3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </td>
+        </tr>`;
+    }).join('');
+  }
+
+  renderStats();
+}
+
+function renderStats() {
+  const counts = { Applied: 0, Interview: 0, Offer: 0, Rejected: 0, Withdrawn: 0 };
+  data.forEach(e => counts[e.status] = (counts[e.status] || 0) + 1);
+  const urgent = data.filter(e => { const d = daysUntil(e.deadline); return d >= 0 && d <= 7; }).length;
+
+  document.getElementById('stats-bar').innerHTML = `
+    <div class="stat"><span class="stat-label">Total</span><span class="stat-value accent">${data.length}</span></div>
+    <div class="stat-sep"></div>
+    <div class="stat"><span class="stat-label">Applied</span><span class="stat-value">${counts.Applied}</span></div>
+    <div class="stat-sep"></div>
+    <div class="stat"><span class="stat-label">Interview</span><span class="stat-value">${counts.Interview}</span></div>
+    <div class="stat-sep"></div>
+    <div class="stat"><span class="stat-label">Offers</span><span class="stat-value">${counts.Offer}</span></div>
+    <div class="stat-sep"></div>
+    <div class="stat"><span class="stat-label">Urgent</span><span class="stat-value" style="color:${urgent>0?'var(--warn)':'var(--muted)'}">${urgent}</span></div>
+  `;
+}
+
+function setFilter(el) {
+  document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  activeFilter = el.dataset.status;
+  render();
+}
+
+// Modal
+function openModal(id) {
+  editingId = id || null;
+  const overlay = document.getElementById('modal-overlay');
+  document.getElementById('modal-title-text').textContent = id ? 'Edit Application' : 'New Application';
+  clearErrors();
+
+  if (id) {
+    const e = data.find(x => x.id === id);
+    if (!e) return;
+    document.getElementById('f-company').value  = e.company;
+    document.getElementById('f-role').value      = e.role;
+    document.getElementById('f-date').value      = e.dateApplied;
+    document.getElementById('f-deadline').value  = e.deadline;
+    document.getElementById('f-status').value    = e.status;
+    document.getElementById('f-notes').value     = e.notes;
+  } else {
+    document.getElementById('f-company').value  = '';
+    document.getElementById('f-role').value      = '';
+    document.getElementById('f-date').value      = new Date().toISOString().split('T')[0];
+    document.getElementById('f-deadline').value  = '';
+    document.getElementById('f-status').value    = 'Applied';
+    document.getElementById('f-notes').value     = '';
+  }
+  overlay.classList.add('open');
+  setTimeout(() => document.getElementById('f-company').focus(), 50);
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  editingId = null;
+}
+
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('modal-overlay')) closeModal();
+}
+
+function clearErrors() {
+  ['company','role','date','deadline'].forEach(f => {
+    document.getElementById('err-' + f).textContent = '';
+    const el = document.getElementById('f-' + f);
+    if (el) el.classList.remove('error');
+  });
+}
+
+function saveEntry() {
+  clearErrors();
+  const company  = document.getElementById('f-company').value.trim();
+  const role     = document.getElementById('f-role').value.trim();
+  const date     = document.getElementById('f-date').value;
+  const deadline = document.getElementById('f-deadline').value;
+  const status   = document.getElementById('f-status').value;
+  const notes    = document.getElementById('f-notes').value.trim();
+
+  let valid = true;
+  if (!company)  { showErr('company', 'Required'); valid = false; }
+  if (!role)     { showErr('role', 'Required'); valid = false; }
+  if (!date)     { showErr('date', 'Required'); valid = false; }
+  if (!deadline) { showErr('deadline', 'Required'); valid = false; }
+  if (!valid) return;
+
+  if (editingId) {
+    const idx = data.findIndex(x => x.id === editingId);
+    data[idx] = { id: editingId, company, role, dateApplied: date, deadline, status, notes };
+    toast('Application updated', 'success');
+  } else {
+    data.push({ id: uid(), company, role, dateApplied: date, deadline, status, notes });
+    toast('Application added', 'success');
+  }
+
+  save();
+  closeModal();
+  render();
+}
+
+function showErr(field, msg) {
+  document.getElementById('err-' + field).textContent = msg;
+  document.getElementById('f-' + field).classList.add('error');
+}
+
+function deleteEntry(id) {
+  const e = data.find(x => x.id === id);
+  if (!e) return;
+  if (!confirm(`Delete ${e.company} – ${e.role}?`)) return;
+  data = data.filter(x => x.id !== id);
+  save();
+  render();
+  toast('Deleted', 'error');
+}
+
+function toast(msg, type) {
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.innerHTML = (type === 'success' ? '✓' : '✕') + ' ' + msg;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 2800);
+}
+
+function esc(str) {
+  if (!str) return '';
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+load();
+render();
+</script>
+</body>
+</html>

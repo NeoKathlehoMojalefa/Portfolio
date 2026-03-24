@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Internship Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0c0c0f;--s:#13131a;--s2:#1a1a24;--bd:rgba(255,255,255,.07);--bd2:rgba(255,255,255,.12);--tx:#f0eff5;--mt:#6b6a7a;--ac:#c8f542;--dn:#ff5f5f;--ok:#42f5a4;--wn:#f5a442;--info:#42b4f5}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(200,245,66,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(200,245,66,.025) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0}
+a{color:inherit;text-decoration:none}button{cursor:pointer;font-family:inherit}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-thumb{background:var(--s2);border-radius:2px}
+.z{position:relative;z-index:1}
+.nav{position:sticky;top:0;z-index:100;background:rgba(12,12,15,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd)}
+.nav-in{max-width:1140px;margin:0 auto;padding:0 24px;display:flex;align-items:center;height:60px;gap:20px}
+.brand{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.brand-d{color:var(--ac);font-size:13px}
+.brand-n{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;letter-spacing:.05em}
+.nav-l{flex:1;display:flex;align-items:center;gap:2px}
+.nl{padding:6px 11px;border-radius:8px;font-size:13px;font-weight:500;color:var(--mt);cursor:pointer;transition:all .15s;border:none;background:transparent}
+.nl:hover,.nl.active{color:var(--tx);background:var(--s2)}
+.nav-a{display:flex;align-items:center;gap:8px}
+.nav-u{font-size:12px;color:var(--mt)}
+.container{max-width:1140px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 18px;border-radius:10px;border:none;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;white-space:nowrap;font-family:'DM Sans',sans-serif}
+.bp{background:var(--ac);color:#000}.bp:hover{background:#d9ff5a;transform:translateY(-1px)}
+.bo{background:transparent;color:var(--tx);border:1px solid var(--bd2)}.bo:hover{border-color:var(--ac);color:var(--ac)}
+.bg{background:transparent;color:var(--mt)}.bg:hover{color:var(--tx);background:var(--s2)}
+.bd2btn{background:var(--dn);color:#fff}.bd2btn:hover{background:#d94040}
+.bs{padding:7px 13px;font-size:12px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.pg{display:none}.pg.active{display:block;animation:fu .3s ease both}
+@keyframes fu{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.auth-wrap{min-height:calc(100vh - 60px);display:flex}
+.auth-l{width:400px;background:var(--s);border-right:1px solid var(--bd);display:flex;flex-direction:column;justify-content:center;padding:56px 44px;flex-shrink:0}
+.auth-logo{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:var(--tx);margin-bottom:10px}
+.auth-logo span{color:var(--ac)}
+.auth-tag{font-size:13px;color:var(--mt);line-height:1.7;margin-bottom:32px}
+.auth-hint{background:rgba(200,245,66,.06);border-radius:10px;padding:14px 16px;border:1px solid rgba(200,245,66,.15)}
+.auth-hint p{font-family:'DM Mono',monospace;font-size:10px;color:var(--mt);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}
+.auth-hint code{font-family:'DM Mono',monospace;font-size:12px;color:var(--ac);display:block;line-height:2}
+.auth-r{flex:1;display:flex;align-items:center;justify-content:center;padding:40px}
+.auth-card{width:100%;max-width:360px}
+.auth-card h2{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;margin-bottom:4px}
+.auth-card .sub{font-size:13px;color:var(--mt);margin-bottom:22px}
+.f{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.f label{font-size:11px;font-weight:600;color:var(--mt);text-transform:uppercase;letter-spacing:.07em}
+.f input,.f select{background:var(--s2);border:1px solid var(--bd2);border-radius:10px;color:var(--tx);font-size:14px;padding:10px 13px;outline:none;transition:border-color .2s;width:100%}
+.f input:focus,.f select:focus{border-color:var(--ac)}
+.sw{text-align:center;font-size:13px;color:var(--mt);margin-top:14px}
+.sw a{color:var(--ac);cursor:pointer;font-weight:600}
+.pw{padding:28px 24px 60px;position:relative;z-index:1}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px;margin-bottom:22px}
+.sc{background:var(--s);border:1px solid var(--bd);border-radius:14px;padding:16px 18px}
+.sl{font-size:10px;font-weight:700;color:var(--mt);text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px}
+.sv{font-family:'Syne',sans-serif;font-size:30px;font-weight:800;line-height:1}
+.ss{font-size:11px;color:var(--mt);margin-top:3px}
+.tb{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;align-items:center}
+.tb input,.tb select{background:var(--s);border:1px solid var(--bd2);border-radius:10px;padding:8px 12px;font-size:13px;outline:none;color:var(--tx);font-family:'DM Sans',sans-serif;transition:border-color .2s}
+.tb input{flex:1;min-width:160px}.tb input:focus,.tb select:focus{border-color:var(--ac)}
+.pill{padding:6px 12px;border-radius:20px;border:1px solid var(--bd2);background:transparent;color:var(--mt);font-size:11px;font-weight:500;cursor:pointer;transition:all .15s;font-family:'DM Mono',monospace;letter-spacing:.04em;text-transform:uppercase}
+.pill:hover{color:var(--tx);background:var(--s2)}.pill.active{background:var(--ac);color:#000;border-color:var(--ac);font-weight:600}
+.ic{background:var(--s);border:1px solid var(--bd);border-radius:14px;padding:18px 20px;margin-bottom:10px;transition:border-color .2s;position:relative}
+.ic:hover{border-color:var(--bd2)}
+.ic-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.ic-co{font-family:'Syne',sans-serif;font-size:17px;font-weight:700}
+.ic-rl{font-size:13px;color:var(--mt);margin-top:2px}
+.ic-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.ic-info{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--mt);margin-bottom:12px}
+.ic-info span{display:flex;align-items:center;gap:4px}
+.ic-ft{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.ic-acts{display:flex;gap:6px}
+.badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:20px;font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-family:'DM Mono',monospace}
+.b-ac{background:rgba(200,245,66,.15);color:var(--ac)}
+.b-info{background:rgba(66,180,245,.1);color:var(--info)}
+.b-ok{background:rgba(66,245,164,.1);color:var(--ok)}
+.b-dn{background:rgba(255,95,95,.1);color:var(--dn)}
+.b-mt{background:rgba(107,106,122,.12);color:var(--mt)}
+.b-wn{background:rgba(245,164,66,.1);color:var(--wn)}
+.dl-badge{font-family:'DM Mono',monospace;font-size:10px;font-weight:500;padding:2px 7px;border-radius:4px;display:inline-block}
+.dl-u{background:rgba(255,95,95,.15);color:var(--dn)}
+.dl-w{background:rgba(245,164,66,.15);color:var(--wn)}
+.dl-o{background:rgba(66,245,164,.08);color:var(--ok)}
+.dl-p{background:rgba(107,106,122,.12);color:var(--mt)}
+.modal-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(4px);z-index:100;align-items:center;justify-content:center;padding:24px}
+.modal-ov.open{display:flex}
+.modal{background:var(--s);border:1px solid var(--bd2);border-radius:16px;width:100%;max-width:480px;padding:32px;animation:mi .2s ease;max-height:90vh;overflow-y:auto}
+@keyframes mi{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:none}}
+.modal h3{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;margin-bottom:20px}
+.modal h3 span{color:var(--ac)}
+.m-acts{display:flex;gap:8px;margin-top:20px;justify-content:flex-end}
+.bc{padding:10px 20px;border:1px solid var(--bd2);border-radius:10px;background:transparent;color:var(--mt);font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer;transition:all .15s}
+.bc:hover{color:var(--tx);background:var(--s2)}
+.alert{padding:10px 14px;border-radius:10px;font-size:13px;margin-bottom:12px}
+.ae{background:rgba(255,95,95,.08);border:1px solid rgba(255,95,95,.25);color:var(--dn)}
+.as{background:rgba(66,245,164,.08);border:1px solid rgba(66,245,164,.25);color:var(--ok)}
+.spin{width:20px;height:20px;border:2px solid var(--bd2);border-top-color:var(--ac);border-radius:50%;animation:sp .7s linear infinite;display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
+.ld{display:flex;align-items:center;justify-content:center;min-height:160px}
+.em{text-align:center;padding:60px 20px;color:var(--mt)}
+.em-i{font-size:36px;opacity:.2;margin-bottom:10px}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-in">
+    <div class="brand"><span class="brand-d">◆</span><span class="brand-n">INTERNSHIP TRACKER</span></div>
+    <div class="nav-l" id="nav-l"></div>
+    <div class="nav-a" id="nav-acts">
+      <button class="btn bg bs" onclick="showPg('login')">Login</button>
+      <button class="btn bp bs" onclick="showPg('register')">Register</button>
+    </div>
+  </div>
+</nav>
+
+<!-- Login -->
+<div class="pg active z" id="pg-login">
+  <div class="auth-wrap">
+    <div class="auth-l">
+      <div class="auth-logo">Internship<span>Tracker</span></div>
+      <p class="auth-tag">Track every application, interview, and offer in one place. Never miss a deadline again.</p>
+      <div class="auth-hint"><p>Test Account</p><code>alex@email.com / student123</code></div>
+    </div>
+    <div class="auth-r"><div class="auth-card">
+      <h2>Sign in</h2><p class="sub">Welcome back</p>
+      <div id="l-alert"></div>
+      <div class="f"><label>Email</label><input type="email" id="l-em" value="alex@email.com"></div>
+      <div class="f"><label>Password</label><input type="password" id="l-pw" value="student123"></div>
+      <button class="btn bp" style="width:100%;margin-top:4px" onclick="doLogin()">Sign in</button>
+      <p class="sw">New here? <a onclick="showPg('register')">Create account</a></p>
+    </div></div>
+  </div>
+</div>
+
+<!-- Register -->
+<div class="pg z" id="pg-register">
+  <div class="auth-wrap">
+    <div class="auth-l">
+      <div class="auth-logo">Internship<span>Tracker</span></div>
+      <p class="auth-tag">Create a free account and start tracking your internship applications with ease.</p>
+    </div>
+    <div class="auth-r"><div class="auth-card">
+      <h2>Create account</h2><p class="sub">Start tracking today</p>
+      <div id="r-alert"></div>
+      <div class="f"><label>Full Name</label><input type="text" id="r-nm" placeholder="Alex Johnson"></div>
+      <div class="f"><label>Email</label><input type="email" id="r-em" placeholder="you@email.com"></div>
+      <div class="f"><label>Password</label><input type="password" id="r-pw" placeholder="Min. 6 characters"></div>
+      <button class="btn bp" style="width:100%;margin-top:4px" onclick="doRegister()">Create account</button>
+      <p class="sw">Already registered? <a onclick="showPg('login')">Sign in</a></p>
+    </div></div>
+  </div>
+</div>
+
+<!-- Dashboard / Applications -->
+<div class="pg z" id="pg-apps">
+  <div class="pw container">
+    <div id="stats-row" class="sg"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+      <div style="display:flex;gap:6px;flex-wrap:wrap" id="status-pills">
+        <button class="pill active" onclick="filterSt('',this)">All</button>
+        <button class="pill" onclick="filterSt('APPLIED',this)">Applied</button>
+        <button class="pill" onclick="filterSt('INTERVIEW',this)">Interview</button>
+        <button class="pill" onclick="filterSt('OFFER',this)">Offer</button>
+        <button class="pill" onclick="filterSt('REJECTED',this)">Rejected</button>
+        <button class="pill" onclick="filterSt('WITHDRAWN',this)">Withdrawn</button>
+      </div>
+      <button class="btn bp bs" onclick="openModal()">+ Add Application</button>
+    </div>
+    <div class="tb"><input type="text" id="it-search" placeholder="Search company or role…" oninput="searchApps()"></div>
+    <div id="apps-list"><div class="ld"><div class="spin"></div></div></div>
+  </div>
+</div>
+
+<!-- Add/Edit Modal -->
+<div class="modal-ov" id="modal" onclick="handleMOC(event)">
+  <div class="modal">
+    <h3 id="modal-title">New <span>Application</span></h3>
+    <div id="modal-alert"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div class="f" style="grid-column:1/-1"><label>Company *</label><input type="text" id="m-co" placeholder="Google, Stripe…"></div>
+      <div class="f" style="grid-column:1/-1"><label>Role *</label><input type="text" id="m-ro" placeholder="Software Engineering Intern"></div>
+      <div class="f"><label>Date Applied *</label><input type="date" id="m-da"></div>
+      <div class="f"><label>Deadline</label><input type="date" id="m-dl"></div>
+      <div class="f"><label>Status</label><select id="m-st"><option value="APPLIED">Applied</option><option value="INTERVIEW">Interview</option><option value="OFFER">Offer</option><option value="REJECTED">Rejected</option><option value="WITHDRAWN">Withdrawn</option></select></div>
+      <div class="f"><label>Location</label><input type="text" id="m-lo" placeholder="Remote, Cape Town…"></div>
+      <div class="f"><label>Salary / Stipend</label><input type="text" id="m-sa" placeholder="R8 000/month"></div>
+      <div class="f"><label>Job URL</label><input type="url" id="m-ur" placeholder="https://…"></div>
+      <div class="f" style="grid-column:1/-1"><label>Notes</label><input type="text" id="m-no" placeholder="Recruiter name, referral, next steps…"></div>
+    </div>
+    <div class="m-acts">
+      <button class="bc" onclick="closeModal()">Cancel</button>
+      <button class="btn bp" onclick="saveApp()">Save</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const API='http://localhost:8082/api';
+let tok='',user=null,allApps=[],stFilter='',editId=null;
+
+window.onload=()=>{
+  tok=localStorage.getItem('it_tok')||'';
+  user=JSON.parse(localStorage.getItem('it_usr')||'null');
+  if(tok&&user)boot();
+};
+
+function boot(){
+  document.getElementById('nav-acts').innerHTML=`<span class="nav-u">Hey, ${user.name.split(' ')[0]}</span><button class="btn bg bs" onclick="logout()">Logout</button>`;
+  showPg('apps');loadApps();loadStats();
+}
+function showPg(p){document.querySelectorAll('.pg').forEach(x=>x.classList.remove('active'));document.getElementById('pg-'+p).classList.add('active');}
+function logout(){localStorage.clear();tok='';user=null;document.getElementById('nav-acts').innerHTML=`<button class="btn bg bs" onclick="showPg('login')">Login</button><button class="btn bp bs" onclick="showPg('register')">Register</button>`;showPg('login');}
+
+async function doLogin(){
+  try{const d=await req('POST','/auth/login',{email:document.getElementById('l-em').value,password:document.getElementById('l-pw').value},false);
+    tok=d.token;user=d;localStorage.setItem('it_tok',tok);localStorage.setItem('it_usr',JSON.stringify(d));boot();
+  }catch(e){showAlert('l-alert',e.message,'e');}
+}
+async function doRegister(){
+  const nm=document.getElementById('r-nm').value,em=document.getElementById('r-em').value,pw=document.getElementById('r-pw').value;
+  if(!nm||!em||pw.length<6){showAlert('r-alert','Fill all fields (password min 6)','e');return;}
+  try{const d=await req('POST','/auth/register',{name:nm,email:em,password:pw},false);
+    tok=d.token;user=d;localStorage.setItem('it_tok',tok);localStorage.setItem('it_usr',JSON.stringify(d));boot();
+  }catch(e){showAlert('r-alert',e.message,'e');}
+}
+
+async function req(m,p,b,a=true){
+  const h={'Content-Type':'application/json'};
+  if(a&&tok)h['Authorization']='Bearer '+tok;
+  const r=await fetch(API+p,{method:m,headers:h,body:b?JSON.stringify(b):undefined});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(d.message||'Request failed');
+  return d;
+}
+
+async function loadStats(){
+  try{
+    const s=await req('GET','/internships/stats');
+    const c=s.counts||{};
+    const total=s.total||0,urgent=s.urgent||0;
+    document.getElementById('stats-row').innerHTML=`
+      <div class="sc"><div class="sl">Total</div><div class="sv" style="color:var(--ac)">${total}</div><div class="ss">applications</div></div>
+      <div class="sc"><div class="sl">Applied</div><div class="sv">${c.APPLIED||0}</div><div class="ss">awaiting response</div></div>
+      <div class="sc"><div class="sl">Interview</div><div class="sv" style="color:var(--info)">${c.INTERVIEW||0}</div><div class="ss">in progress</div></div>
+      <div class="sc"><div class="sl">Offers</div><div class="sv" style="color:var(--ok)">${c.OFFER||0}</div><div class="ss">received</div></div>
+      <div class="sc"><div class="sl">Urgent</div><div class="sv" style="color:${urgent>0?'var(--wn)':'var(--mt)'}">${urgent}</div><div class="ss">due within 7 days</div></div>`;
+  }catch(e){}
+}
+
+async function loadApps(){
+  document.getElementById('apps-list').innerHTML='<div class="ld"><div class="spin"></div></div>';
+  try{
+    const params=new URLSearchParams();
+    if(stFilter)params.append('status',stFilter);
+    const s=document.getElementById('it-search')?.value?.trim();
+    if(s)params.append('search',s);
+    allApps=await req('GET','/internships'+(params.toString()?'?'+params:''));
+    renderApps(allApps);
+  }catch(e){document.getElementById('apps-list').innerHTML=`<div class="alert ae">${e.message}</div>`;}
+}
+function filterSt(s,btn){stFilter=s;document.querySelectorAll('#status-pills .pill').forEach(p=>p.classList.remove('active'));btn.classList.add('active');loadApps();}
+function searchApps(){loadApps();}
+
+const ST_B={APPLIED:'b-info',INTERVIEW:'b-wn',OFFER:'b-ok',REJECTED:'b-dn',WITHDRAWN:'b-mt'};
+function renderApps(apps){
+  if(!apps.length){document.getElementById('apps-list').innerHTML='<div class="em"><div class="em-i">◆</div><p>No applications yet. Add your first one!</p></div>';return;}
+  document.getElementById('apps-list').innerHTML=apps.map(a=>{
+    const days=a.daysUntilDeadline;
+    const dlClass=days<0?'dl-p':days<=3?'dl-u':days<=7?'dl-w':'dl-o';
+    const dlLabel=a.deadlineLabel||'No deadline';
+    return`<div class="ic">
+      <div class="ic-top">
+        <div><div class="ic-co">${a.company}</div><div class="ic-rl">${a.role}</div></div>
+        <div class="ic-right"><span class="badge ${ST_B[a.status]||'b-mt'}">${a.status}</span></div>
+      </div>
+      <div class="ic-info">
+        ${a.location?`<span>📍 ${a.location}</span>`:''}
+        ${a.salary?`<span>💰 ${a.salary}</span>`:''}
+        <span>📅 Applied: ${a.dateApplied}</span>
+        ${a.deadline?`<span>⏰ <span class="dl-badge ${dlClass}">${dlLabel}</span></span>`:''}
+      </div>
+      ${a.notes?`<div style="font-size:12px;color:var(--mt);margin-bottom:10px;font-style:italic">${a.notes}</div>`:''}
+      <div class="ic-ft">
+        <div class="ic-acts">
+          <button class="btn bo bs" onclick="openModal(${a.id})">Edit</button>
+          <button class="btn bd2btn bs" onclick="delApp(${a.id})">Delete</button>
+          ${a.jobUrl?`<a href="${a.jobUrl}" target="_blank" class="btn bg bs">Job Link ↗</a>`:''}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openModal(id){
+  editId=id||null;
+  document.getElementById('modal-title').innerHTML=id?'Edit <span>Application</span>':'New <span>Application</span>';
+  document.getElementById('modal-alert').innerHTML='';
+  if(id){
+    const a=allApps.find(x=>x.id===id);if(!a)return;
+    document.getElementById('m-co').value=a.company||'';
+    document.getElementById('m-ro').value=a.role||'';
+    document.getElementById('m-da').value=a.dateApplied||'';
+    document.getElementById('m-dl').value=a.deadline||'';
+    document.getElementById('m-st').value=a.status||'APPLIED';
+    document.getElementById('m-lo').value=a.location||'';
+    document.getElementById('m-sa').value=a.salary||'';
+    document.getElementById('m-ur').value=a.jobUrl||'';
+    document.getElementById('m-no').value=a.notes||'';
+  }else{
+    ['m-co','m-ro','m-dl','m-lo','m-sa','m-ur','m-no'].forEach(i=>document.getElementById(i).value='');
+    document.getElementById('m-da').value=new Date().toISOString().split('T')[0];
+    document.getElementById('m-st').value='APPLIED';
+  }
+  document.getElementById('modal').classList.add('open');
+  setTimeout(()=>document.getElementById('m-co').focus(),60);
+}
+function closeModal(){document.getElementById('modal').classList.remove('open');editId=null;}
+function handleMOC(e){if(e.target===document.getElementById('modal'))closeModal();}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+async function saveApp(){
+  const co=document.getElementById('m-co').value.trim(),ro=document.getElementById('m-ro').value.trim(),da=document.getElementById('m-da').value;
+  if(!co||!ro||!da){showAlert('modal-alert','Company, role and date applied are required','e');return;}
+  const body={company:co,role:ro,dateApplied:da,deadline:document.getElementById('m-dl').value||null,
+    status:document.getElementById('m-st').value,location:document.getElementById('m-lo').value,
+    salary:document.getElementById('m-sa').value,jobUrl:document.getElementById('m-ur').value,
+    notes:document.getElementById('m-no').value};
+  try{
+    if(editId) await req('PUT',`/internships/${editId}`,body);
+    else       await req('POST','/internships',body);
+    closeModal();loadApps();loadStats();
+  }catch(e){showAlert('modal-alert',e.message,'e');}
+}
+async function delApp(id){
+  if(!confirm('Delete this application?'))return;
+  try{await req('DELETE',`/internships/${id}`);loadApps();loadStats();}
+  catch(e){alert(e.message);}
+}
+function showAlert(id,msg,t){const el=document.getElementById(id);if(!el)return;el.innerHTML=`<div class="alert a${t}">${msg}</div>`;setTimeout(()=>el.innerHTML='',4000);}
+</script>
+</body>
+</html>
