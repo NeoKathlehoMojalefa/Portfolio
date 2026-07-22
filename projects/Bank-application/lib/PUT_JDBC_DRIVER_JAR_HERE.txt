@@ -1,0 +1,3 @@
+Download the MySQL Connector/J .jar file and place it in this folder
+(or anywhere convenient) then add it to your classpath / IDE build path.
+See README.md, section "3. Get the JDBC driver", for exact steps.
