@@ -11,13 +11,13 @@ change, refusing to fall over the moment someone types the wrong thing,
 and making sure none of it disappears the second the program closes.
 
 I built this project to actually solve that problem end to end, not just
-simulate it for a demo. It's a console-based bank account system, and
+simulate it for a demo. It's a console-based bank account system and
 every design choice in it - the class structure, the exception handling,
 the database layer - exists because of a specific problem I'd genuinely
 run into managing accounts safely, not because a rubric said "use
 inheritance." I compiled and ran it against a real MySQL 8 database:
 created accounts, deliberately hit the overdraft and minimum-balance
-limits, fed it garbage input on purpose, and restarted the whole program
+limits, fed it garbage input on purpose and restarted the whole program
 to prove the data was still there afterwards.
 
 ## What problem each part solves
