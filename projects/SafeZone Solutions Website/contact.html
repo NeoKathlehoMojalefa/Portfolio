@@ -1,0 +1,372 @@
+<!-- HTML Contact Code -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Contact SafeZone Solutions — book a free security assessment for your neighbourhood in Gauteng and surrounding areas." />
+  <meta name="keywords" content="contact SafeZone, book assessment, security consultation, Gauteng neighbourhood safety quote" />
+  <meta name="author" content="SafeZone Solutions" />
+  <title>Contact | SafeZone Solutions</title>
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Embedded CSS for contact page -->
+  <style>
+    .success-msg {
+      display: none;
+      background: #0f3d22;
+      border: 1px solid #4ade80;
+      border-radius: 4px;
+      padding: 1.5rem;
+      text-align: center;
+      color: #4ade80;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.1rem;
+      margin-top: 1rem;
+      animation: fade-in 0.4s ease;
+    }
+    .success-msg.show { display: block; }
+
+    .radio-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 8px 16px;
+      cursor: pointer;
+      transition: border-color 0.2s;
+      font-size: 0.9rem;
+      color: var(--mid);
+    }
+
+    .radio-option:hover { border-color: var(--gold); color: var(--light); }
+
+    input[type="radio"] { accent-color: var(--gold); }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem 0;
+    }
+    .faq-q {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gold);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq-a {
+      color: var(--mid);
+      font-size: 0.92rem;
+      margin-top: 0.75rem;
+      display: none;
+      line-height: 1.6;
+    }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-q { color: var(--accent); }
+  </style>
+</head>
+<body>
+
+  <!-- Banner / Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo-area">
+        <svg class="logo-shield" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22 3L6 10V22C6 31.4 13.1 40.2 22 42C30.9 40.2 38 31.4 38 22V10L22 3Z"
+                fill="#e8400c" opacity="0.15"/>
+          <path d="M22 3L6 10V22C6 31.4 13.1 40.2 22 42C30.9 40.2 38 31.4 38 22V10L22 3Z"
+                stroke="#e8400c" stroke-width="2" fill="none">
+            <animate attributeName="stroke-opacity" values="1;0.3;1" dur="2.4s" repeatCount="indefinite"/>
+          </path>
+          <path d="M16 22L20 26L28 18" stroke="#f5a623" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="logo-text">Safe<span>Zone</span></span>
+      </div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page Title -->
+    <div class="page-title-banner">
+      <span class="section-label">Get In Touch</span>
+      <h1>Book Your Free Assessment</h1>
+      <p>We'll visit your property, identify every risk, and propose a solution — at no cost</p>
+    </div>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+      <div class="section-inner">
+        <div class="contact-grid">
+
+          <!-- Contact Info Side -->
+          <div class="contact-info">
+            <h3>Speak to a Safety Specialist</h3>
+            <p>Our team covers all of Gauteng and surrounding areas.
+               Reach us any way you prefer — we respond within 2 business hours.</p>
+
+            <div class="contact-detail">
+              <span class="icon"></span>
+              <div>
+                <strong style="display:block; color:var(--white);">Phone</strong>
+                <a href="tel:+27110001234">+27 11 000 1234</a>
+              </div>
+            </div>
+
+            <div class="contact-detail">
+              <span class="icon"></span>
+              <div>
+                <strong style="display:block; color:var(--white);">Email</strong>
+                <!-- Email Hyperlink requirement -->
+                <a href="mailto:info@safezonesolutions.co.za">info@safezonesolutions.co.za</a>
+              </div>
+            </div>
+
+            <div class="contact-detail">
+              <span class="icon"></span>
+              <div>
+                <strong style="display:block; color:var(--white);">Office Hours</strong>
+                <span style="color:var(--mid);">Mon–Fri: 07:00–18:00<br/>Sat: 08:00–14:00</span>
+              </div>
+            </div>
+
+            <div class="contact-detail">
+              <span class="icon"></span>
+              <div>
+                <strong style="display:block; color:var(--white);">Head Office</strong>
+                <span style="color:var(--mid);">14 Protea Street, Johannesburg, 2000<br/>Gauteng, South Africa</span>
+              </div>
+            </div>
+
+            <!-- External link -->
+            <p style="margin-top:1.5rem; font-size:0.9rem; color:var(--mid);">
+              For emergency policing matters please contact
+              <a href="https://www.saps.gov.za" target="_blank" rel="noopener noreferrer">
+                SAPS directly ↗</a>.
+            </p>
+
+            <!-- FAQ -->
+            <div style="margin-top:2rem;">
+              <h3 style="margin-bottom:1rem;">Common Questions</h3>
+
+              <div class="faq-item">
+                <div class="faq-q" onclick="toggleFaq(this)">
+                  How long does installation take? <span>+</span>
+                </div>
+                <div class="faq-a">
+                  A standard residential installation takes 4–6 hours. Larger properties or the
+                  Total Protection package may require a second day for solar and water systems.
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <div class="faq-q" onclick="toggleFaq(this)">
+                  Do you service areas outside Gauteng? <span>+</span>
+                </div>
+                <div class="faq-a">
+                  Currently we operate in Gauteng, with expansion to Limpopo and North West
+                  underway. Submit your enquiry and we'll confirm coverage for your area.
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <div class="faq-q" onclick="toggleFaq(this)">
+                  Is there a contract lock-in period? <span>+</span>
+                </div>
+                <div class="faq-a">
+                  All service plans are month-to-month after an initial 3-month activation period.
+                  Equipment ownership is transferred to you after 24 months.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div>
+            <h3 style="font-family:'Rajdhani',sans-serif; font-size:1.3rem; color:var(--gold); margin-bottom:1.5rem;">
+              Request a Free Site Assessment
+            </h3>
+
+            <!-- Form with 5+ elements as required -->
+            <div class="contact-form" id="contactForm">
+
+              <!-- Element 1: Text input - Full Name -->
+              <div class="form-group">
+                <label for="fullname">Full Name *</label>
+                <input type="text" id="fullname" name="fullname" placeholder="e.g. Sipho Dlamini" required />
+              </div>
+
+              <!-- Element 2: Email input -->
+              <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" placeholder="yourname@email.com" required />
+              </div>
+
+              <!-- Element 3: Phone number -->
+              <div class="form-group">
+                <label for="phone">Phone Number *</label>
+                <input type="tel" id="phone" name="phone" placeholder="+27 82 000 0000" required />
+              </div>
+
+              <!-- Element 4: Neighbourhood / Area -->
+              <div class="form-group">
+                <label for="area">Neighbourhood / Area *</label>
+                <input type="text" id="area" name="area" placeholder="e.g. Mamelodi East, Tembisa, Soweto" required />
+              </div>
+
+              <!-- Element 5: Select dropdown - Package Interest -->
+              <div class="form-group">
+                <label for="package">Package of Interest</label>
+                <select id="package" name="package">
+                  <option value="">-- Select a package --</option>
+                  <option value="basic">Basic Guardian (R499/month)</option>
+                  <option value="shield">Community Shield (R899/month)</option>
+                  <option value="total">Total Protection (R1,450/month)</option>
+                  <option value="unsure">Not sure — need advice</option>
+                  <option value="business">Business / Commercial</option>
+                </select>
+              </div>
+
+              <!-- Element 6: Radio buttons - Primary Concern -->
+              <div class="form-group">
+                <label>Your Primary Concern</label>
+                <div class="radio-group">
+                  <label class="radio-option">
+                    <input type="radio" name="concern" value="theft" /> Theft
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="concern" value="power" /> Load Shedding
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="concern" value="water" /> Water Supply
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="concern" value="crime" /> Crime/Safety
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="concern" value="all" /> All of the above
+                  </label>
+                </div>
+              </div>
+
+              <!-- Element 7: Textarea - Additional message -->
+              <div class="form-group">
+                <label for="message">Additional Information</label>
+                <textarea id="message" name="message"
+                  placeholder="Tell us more about your situation — property size, current security setup, number of households in your street, etc."></textarea>
+              </div>
+
+              <!-- Element 8: Checkbox consent -->
+              <div class="form-group">
+                <label class="form-check">
+                  <input type="checkbox" id="consent" name="consent" required />
+                  I agree to be contacted by SafeZone Solutions via phone or email regarding this enquiry.
+                </label>
+              </div>
+
+              <!-- Submit button -->
+              <button type="button" class="btn btn-primary" onclick="submitForm()" style="width:100%; font-size:1rem; padding:16px;">
+                Submit Assessment Request
+              </button>
+
+              <div class="success-msg" id="successMsg">
+                ✓ Thank you! We've received your request.<br/>
+                A safety specialist will contact you within 2 business hours.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="logo-text">Safe<span>Zone</span> Solutions</span>
+          <p>Integrated community protection for South African neighbourhoods.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Pages</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:info@safezonesolutions.co.za">info@safezonesolutions.co.za</a></li>
+            <li><a href="tel:+27110001234">+27 11 000 1234</a></li>
+            <li style="color:var(--mid);">Johannesburg, Gauteng</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 SafeZone Solutions (Pty) Ltd. All rights reserved.</span>
+        <span>Web Management 3.1 — VUT Assignment 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript for form and FAQ interactivity -->
+  <script>
+    function submitForm() {
+      const name = document.getElementById('fullname').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const area = document.getElementById('area').value.trim();
+      const consent = document.getElementById('consent').checked;
+
+      if (!name || !email || !phone || !area) {
+        alert('Please fill in all required fields (marked with *).');
+        return;
+      }
+      if (!consent) {
+        alert('Please confirm you agree to be contacted.');
+        return;
+      }
+
+      document.getElementById('successMsg').classList.add('show');
+      document.getElementById('contactForm').style.opacity = '0.5';
+      document.getElementById('contactForm').style.pointerEvents = 'none';
+      document.getElementById('successMsg').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function toggleFaq(el) {
+      const item = el.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+      el.querySelector('span').textContent = item.classList.contains('open') ? '−' : '+';
+    }
+  </script>
+
+</body>
+</html>
